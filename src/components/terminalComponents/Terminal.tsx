@@ -16,12 +16,13 @@ function userInput(input: string) {
   if(commands[input]){
     setHistory([
     ...history,
+    `[Lunadrite@luna-LT]$ ${input}`,
     commands[input]
 ])}else{
   if(input == "clear")
   {
   setHistory([])
-  }else{setHistory([...history, "INVALID"])}
+  }else{setHistory([...history,`[Lunadrite@luna-LT]$ ${input}`, "INVALID"])}
 }
 
 }
