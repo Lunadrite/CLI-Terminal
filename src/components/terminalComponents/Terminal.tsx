@@ -1,24 +1,21 @@
 import TerminalInput from "./TerminalInput";
 import { useState } from "react";
+import { commands } from "./Commands.ts"
 
 export default function Terminal() {
   const [history, setHistory] = useState<string[]>([]);
 
-  const commands ={
-    help: "Commands are: help, aboutme, clear",
-    aboutme: "Hi im luna",
-    
-  };
-  
-
 
 function userInput(input: string) {
-  if(commands[input]){
+if (commands[input]) {
+    const output = commands[input]();
     setHistory([
-    ...history,
-    `[Lunadrite@luna-LT]$ ${input}`,
-    commands[input]
-])}else{
+        ...history,
+        `[Lunadrite@luna-LT]$ ${input}`,
+        output
+    ]);
+}
+else{
   if(input == "clear")
   {
   setHistory([])
